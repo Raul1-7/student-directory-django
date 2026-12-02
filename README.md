@@ -190,25 +190,15 @@ Dovezi pentru cele cinci cereri din tabel: *De completat cu rezultatele comenzil
 ## E4 — Explicarea soluției
 
 1. De ce este utilizată metoda HTTP GET pentru obținerea informațiilor despre studenți?
-
-Metoda GET este folosită deoarece vrem doar sa citim datele de pe server fara sa le modificăm sau sa cream ceva nou. Conform principiilor REST ea este o metodă safe si idempotentă adica oricat de des am apela acelasi endpoint rezultatul asupra datelor ramane neschimbat.
+Metoda GET este folosită deoarece vrem doar sa citim datele de pe server fara sa le modificăm sau sa cream ceva nou. Conform principiilor REST ea este o metodă safe si oricat de des am apela acelasi endpoint rezultatul asupra datelor ramane neschimbat.
 
 2. Care este diferența dintre `HttpResponse` și `JsonResponse` în Django?
-
-Care este diferența dintre HttpResponse și JsonResponse în Django?
-
 HttpResponse este clasa de baza din Django care trimite un raspuns brut de obicei text sau HTML, iar JsonResponse este o subclasa facuta special pentru API-uri care ia direct un dictionar sau o listă din Python le transforma automat în format JSON și seteaza antetul Content-Type: application/json
 
 3. Cum identifică Django funcția care trebuie executată pentru un anumit URL?
-
-Cum identifică Django funcția care trebuie executată pentru un anumit URL?
-
 Django foloseste mecanismul URL dispatcher care ia adresa primita si o compara pe rand cu sabloanele din config/urls.py iar când gaseste prefixul api/ se duce mai departe în students/urls.py prin include(). Cand gaseste primul path care se potriveste apelează funcția asociată din views.py si dacă există parametri în ruta cum e <int:student_id> îi convertește si ii trimite ca argumente functiei
 
 4. De ce este potrivit codul HTTP 404 atunci când studentul solicitat nu există?
-
-De ce este potrivit codul HTTP 404 atunci când studentul solicitat nu există?
-
 In REST fiecare URL identifica o resursa unica și daca id-ul cerut nu se afla în colectia noastra înseamna ca resursa respectiva nu exista pe server. Codul 404 Not Found transmite clar clientului că ruta e valida dar inregistrarea cautata nu a fost gasita fără să returneze un 200 OK fals cu un mesaj de eroare ascuns în body.
 
 ## Declararea utilizării instrumentelor de inteligență artificială
